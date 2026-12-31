@@ -7,6 +7,8 @@
 **Separa cualquier canción en pistas, conviértela en MIDI y partitura, y escucha cada instrumento por separado.**<br>
 Todo en tu ordenador: tus canciones no salen de él.
 
+**Español** · [English](README.en.md)
+
 [![Versión](https://img.shields.io/badge/versión-1.0.0-5b8cff)](https://github.com/Alellacac/SongScanner/releases)
 [![Licencia](https://img.shields.io/badge/licencia-Apache_2.0-b79bff)](LICENSE)
 ![Plataformas](https://img.shields.io/badge/Windows_·_Linux-1a1d2e)
@@ -41,10 +43,17 @@ Descarga la última versión desde [**Releases**](https://github.com/Alellacac/S
 | **Windows** 10/11 (64 bits) | `SongScanner-Setup.exe` | Doble clic y sigue el asistente. No necesita administrador. Requiere [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe). |
 | **Linux** x86_64 (glibc 2.28 o posterior) | `SongScanner-instalador.zip` | Descomprime y ejecuta `bash install.sh` |
 
+El instalador de Windows no está firmado, así que puede salir el aviso de SmartScreen. Para continuar: **Más información →
+Ejecutar de todas formas**.
+
 No hace falta tarjeta gráfica. Hace falta Internet para instalar y, la primera vez que usas un modelo, para descargarlo
 (siempre se te pregunta antes). Después funciona sin conexión.
 
 ## Cómo funciona
+
+<div align="center">
+<img src=".github/images/demo.gif" width="800" alt="Sintetizar el bajo con otro instrumento y duplicar la pista">
+</div>
 
 | 1 · Procesar | 2 · Aprender |
 |---|---|
@@ -70,6 +79,10 @@ La transcripción usa [Basic Pitch](https://github.com/spotify/basic-pitch) y un
 **¿Quieres añadir otro modelo?** Copia
 [`example_separator.py`](app/core/processors/separation/example_separator.py) y rellena la plantilla: aparece solo en toda
 la aplicación, sin tocar ningún otro archivo.
+
+## Opiniones y errores
+
+¿Algo falla o no se entiende? [Cuéntamelo aquí](https://github.com/Alellacac/SongScanner/issues/new/choose).
 
 ## Desarrollo
 
