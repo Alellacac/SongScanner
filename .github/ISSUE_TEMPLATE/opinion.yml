@@ -1,0 +1,16 @@
+name: Opinión o idea / Feedback
+description: Qué te ha gustado, qué falta, qué confunde · What you liked, what is missing or confusing
+labels: [feedback]
+body:
+  - type: textarea
+    id: uso
+    attributes:
+      label: ¿Para qué la has usado? · What did you use it for?
+    validations:
+      required: true
+  - type: textarea
+    id: mejora
+    attributes:
+      label: ¿Qué cambiarías primero? · What would you change first?
+    validations:
+      required: true

@@ -1,0 +1,27 @@
+name: Error / Bug
+description: Algo no funciona · Something is broken
+labels: [bug]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué ha pasado y qué hiciste antes? · What happened, and what did you do before?
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema · System
+      options: [Windows 11, Windows 10, Linux]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de SongScanner y modelo · SongScanner version and model
+      placeholder: 1.0.0, SCNet
+  - type: textarea
+    id: log
+    attributes:
+      label: Mensaje de error o registro · Error message or log
+      description: No adjuntes canciones con derechos de autor. Borra tus rutas personales. · Don't attach copyrighted songs. Remove personal paths.
