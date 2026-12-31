@@ -1,0 +1,35 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+.env
+
+.idea/
+
+build/
+dist/
+
+*.spec.bak
+
+data/*
+data/evaluations
+data/cache/
+data/logs/
+data/models/
+data/library
+data/temporalSongs/
+data/analysis/
+data/fluidsynth/
+data/soundfonts/
+data/benchmarks/
+
+.pytest_cache/
+
+vendor/ffmpeg/ffmpeg
+vendor/ffmpeg/ffmpeg.exe
+
+# los genera la build
+app/config/build_profile.json
+
+# renders de diagnóstico (pueden contener música con copyright)
+diag_render*.wav

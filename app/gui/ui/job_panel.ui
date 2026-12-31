@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>JobPanel</class>
+ <widget class="QFrame" name="JobPanel">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>340</width><height>128</height></rect></property>
+  <property name="minimumSize"><size><width>340</width><height>0</height></size></property>
+  <property name="maximumSize"><size><width>340</width><height>16777215</height></size></property>
+  <property name="cursor"><cursorShape>SizeAllCursor</cursorShape></property>
+  <property name="toolTip"><string>Arrástrame para moverme</string></property>
+  <layout class="QVBoxLayout" name="jobLayout">
+   <property name="spacing"><number>6</number></property>
+   <property name="leftMargin"><number>14</number></property>
+   <property name="topMargin"><number>10</number></property>
+   <property name="rightMargin"><number>10</number></property>
+   <property name="bottomMargin"><number>10</number></property>
+   <item>
+    <layout class="QHBoxLayout" name="headerRow">
+     <item>
+      <widget class="QLabel" name="jobIcon">
+       <property name="themeIcon" stdset="0"><string notr="true">loader-circle</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="jobTitle">
+       <property name="text"><string>Procesando…</string></property>
+       <property name="wordWrap"><bool>true</bool></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="headerSpacer">
+       <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>10</width><height>10</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QToolButton" name="hideButton">
+       <property name="toolTip"><string>Ocultar (el trabajo sigue en marcha)</string></property>
+       <property name="icon"><iconset theme="minus" resource="../resources/resources.qrc"><normaloff>:/icons/minus.svg</normaloff>:/icons/minus.svg</iconset></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="stepLabel">
+     <property name="text"><string/></property>
+     <property name="wordWrap"><bool>true</bool></property>
+     <property name="role" stdset="0"><string notr="true">muted</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QProgressBar" name="progressBar">
+     <property name="maximum"><number>1000</number></property>
+     <property name="textVisible"><bool>false</bool></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="footerRow">
+     <item>
+      <widget class="QLabel" name="elapsedLabel">
+       <property name="text"><string/></property>
+       <property name="wordWrap"><bool>true</bool></property>
+       <property name="role" stdset="0"><string notr="true">muted</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="footerSpacer">
+       <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>10</width><height>10</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="cancelButton">
+       <property name="text"><string>Cancelar</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="queueLabel">
+     <property name="text"><string/></property>
+     <property name="toolTip"><string>Lo que has pedido mientras había algo en marcha: empieza solo, por orden, cuando acaba lo anterior</string></property>
+     <property name="wordWrap"><bool>true</bool></property>
+     <property name="textFormat"><enum>Qt::TextFormat::RichText</enum></property>
+     <property name="role" stdset="0"><string notr="true">muted</string></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="../resources/resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ChainStep</class>
+ <widget class="QFrame" name="ChainStep">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>620</width><height>260</height></rect></property>
+  <property name="windowTitle"><string>Paso de la cadena</string></property>
+  <layout class="QVBoxLayout" name="stepLayout">
+   <property name="spacing"><number>6</number></property>
+   <property name="leftMargin"><number>10</number></property>
+   <property name="topMargin"><number>8</number></property>
+   <property name="rightMargin"><number>10</number></property>
+   <property name="bottomMargin"><number>10</number></property>
+   <item>
+    <layout class="QHBoxLayout" name="stepHeader">
+     <item>
+      <widget class="QLabel" name="stepIcon">
+       <property name="themeIcon" stdset="0"><string notr="true">layers</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="stepTitleLabel">
+       <property name="text"><string>Paso 1</string></property>
+       <property name="styleSheet"><string notr="true">font-weight: 600;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="stepHintLabel">
+       <property name="text"><string>separa la canción</string></property>
+       <property name="role" stdset="0"><string notr="true">muted</string></property>
+       <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Preferred"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="moveUpButton">
+       <property name="toolTip"><string>Subir este paso</string></property>
+       <property name="icon"><iconset theme="arrow-up" resource="../resources/resources.qrc"><normaloff>:/icons/arrow-up.svg</normaloff>:/icons/arrow-up.svg</iconset></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="moveDownButton">
+       <property name="toolTip"><string>Bajar este paso</string></property>
+       <property name="icon"><iconset theme="arrow-down" resource="../resources/resources.qrc"><normaloff>:/icons/arrow-down.svg</normaloff>:/icons/arrow-down.svg</iconset></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="removeStepButton">
+       <property name="toolTip"><string>Quitar este paso de la cadena</string></property>
+       <property name="icon"><iconset theme="trash-2" resource="../resources/resources.qrc"><normaloff>:/icons/trash-2.svg</normaloff>:/icons/trash-2.svg</iconset></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="SeparatorPicker" name="picker" native="true"/>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>SeparatorPicker</class>
+   <extends>QWidget</extends>
+   <header>app.gui.widgets.separator_picker</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="../resources/resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

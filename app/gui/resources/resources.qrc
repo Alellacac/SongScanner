@@ -1,0 +1,87 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+ <!-- Iconos (plantillas con currentColor: el color se pone al arrancar, ver app/gui/icons.py) -->
+ <qresource prefix="/">
+  <file>icons/audio-waveform.svg</file>
+  <file>icons/chart-column.svg</file>
+  <file>icons/circle-help.svg</file>
+  <file>icons/drum.svg</file>
+  <file>icons/file-music.svg</file>
+  <file>icons/file-plus-2.svg</file>
+  <file>icons/flask-conical.svg</file>
+  <file>icons/folder-open.svg</file>
+  <file>icons/guitar.svg</file>
+  <file>icons/headphones.svg</file>
+  <file>icons/house.svg</file>
+  <file>icons/keyboard-music.svg</file>
+  <file>icons/layers.svg</file>
+  <file>icons/layout-panel-top.svg</file>
+  <file>icons/library.svg</file>
+  <file>icons/loader-circle.svg</file>
+  <file>icons/mic-vocal.svg</file>
+  <file>icons/minus.svg</file>
+  <file>icons/music.svg</file>
+  <file>icons/palette.svg</file>
+  <file>icons/pause.svg</file>
+  <file>icons/piano.svg</file>
+  <file>icons/play.svg</file>
+  <file>icons/refresh-cw.svg</file>
+  <file>icons/rotate-ccw.svg</file>
+  <file>icons/save.svg</file>
+  <file>icons/settings.svg</file>
+  <file>icons/skip-back.svg</file>
+  <file>icons/sliders-horizontal.svg</file>
+  <file>icons/square.svg</file>
+  <file>icons/upload.svg</file>
+  <file>icons/volume-2.svg</file>
+  <file>icons/volume-x.svg</file>
+  <file>icons/wand-sparkles.svg</file>
+  <file>icons/x.svg</file>
+  <file>icons/plus.svg</file>
+  <file>icons/arrow-up.svg</file>
+  <file>icons/arrow-down.svg</file>
+  <file>icons/link.svg</file>
+  <file>icons/trash-2.svg</file>
+  <file>icons/chart-pie.svg</file>
+  <file>icons/chart-bar.svg</file>
+  <file>icons/history.svg</file>
+  <file>icons/presentation.svg</file>
+  <file>icons/chevron-left.svg</file>
+  <file>icons/video-off.svg</file>
+  <file>icons/maximize.svg</file>
+  <file>icons/rotate-cw.svg</file>
+  <file>icons/chevron-up.svg</file>
+  <file>icons/swatch-book.svg</file>
+  <file>icons/languages.svg</file>
+  <file>icons/hard-drive.svg</file>
+  <file>icons/gauge.svg</file>
+  <file>icons/gem.svg</file>
+  <file>icons/scale.svg</file>
+  <file>icons/zap.svg</file>
+  <file>icons/table.svg</file>
+  <file>icons/file-text.svg</file>
+  <file>icons/timer.svg</file>
+  <file>icons/copy.svg</file>
+  <file>icons/chevron-down.svg</file>
+  <file>icons/chevron-right.svg</file>
+  <file>icons/image.svg</file>
+  <file>icons/file-audio.svg</file>
+  <file>icons/list-tree.svg</file>
+  <file>icons/book-open.svg</file>
+  <file>icons/circle-alert.svg</file>
+  <file>icons/circle-check.svg</file>
+  <file>icons/download.svg</file>
+  <file>icons/info.svg</file>
+  <file>icons/locate-fixed.svg</file>
+  <file>icons/package.svg</file>
+  <file>icons/zoom-in.svg</file>
+  <file>icons/zoom-out.svg</file>
+  <file>style/songscanner.qss</file>
+  <!-- Traducciones compiladas (las genera build_ui.py a partir de app/gui/translations/*.ts). Una línea por idioma. -->
+  <file>i18n/songscanner_en.qm</file>
+ </qresource>
+ <!-- Copia del .env.example dentro de la app (para «Restablecer .env» también en la versión empaquetada) -->
+ <qresource prefix="/config">
+  <file alias="env.example">../../../.env.example</file>
+ </qresource>
+</RCC>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SeparatorPicker</class>
+ <widget class="QWidget" name="SeparatorPicker">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>640</width><height>300</height></rect></property>
+  <layout class="QGridLayout" name="pickerLayout" columnstretch="3,2">
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+   <property name="verticalSpacing"><number>6</number></property>
+   <item row="0" column="0">
+    <widget class="QComboBox" name="separatorCombo">
+     <property name="toolTip"><string>Algoritmo de separación. El icono indica si está listo, falta descargarlo o falta instalarlo.</string></property>
+     <property name="iconSize"><size><width>16</width><height>16</height></size></property>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="QComboBox" name="modelCombo">
+     <property name="toolTip"><string>Modelo del separador. El icono indica si ya está descargado.</string></property>
+     <property name="iconSize"><size><width>16</width><height>16</height></size></property>
+    </widget>
+   </item>
+   <item row="1" column="0" colspan="2">
+    <layout class="QHBoxLayout" name="statusRow">
+     <property name="spacing"><number>6</number></property>
+     <item>
+      <widget class="QLabel" name="statusIcon">
+       <property name="themeIcon" stdset="0"><string notr="true">circle-check</string></property>
+       <property name="themeIconSize" stdset="0"><number>16</number></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="statusLabel">
+       <property name="text"><string>Listo para usar</string></property>
+       <property name="wordWrap"><bool>true</bool></property>
+       <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Preferred"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item row="2" column="0" colspan="2">
+    <widget class="QLabel" name="descriptionLabel">
+     <property name="text"><string/></property>
+     <property name="wordWrap"><bool>true</bool></property>
+     <property name="role" stdset="0"><string notr="true">muted</string></property>
+    </widget>
+   </item>
+   <item row="3" column="0" colspan="2">
+    <widget class="QWidget" name="instrumentsBox" native="true">
+     <layout class="QVBoxLayout" name="instrumentsLayout">
+      <property name="leftMargin"><number>0</number></property>
+      <property name="topMargin"><number>4</number></property>
+      <property name="rightMargin"><number>0</number></property>
+      <property name="bottomMargin"><number>0</number></property>
+      <item>
+       <widget class="QLabel" name="instrumentsLabel">
+        <property name="text"><string>Instrumentos que se separan (el resto va a «Otros instrumentos»)</string></property>
+        <property name="wordWrap"><bool>true</bool></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QListWidget" name="instrumentsList">
+        <property name="minimumSize"><size><width>0</width><height>96</height></size></property>
+        <property name="maximumSize"><size><width>16777215</width><height>150</height></size></property>
+        <property name="flow"><enum>QListView::Flow::LeftToRight</enum></property>
+        <property name="isWrapping" stdset="0"><bool>true</bool></property>
+        <property name="resizeMode"><enum>QListView::ResizeMode::Adjust</enum></property>
+        <property name="spacing"><number>2</number></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="../resources/resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

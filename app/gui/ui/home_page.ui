@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>HomePage</class>
+ <widget class="QWidget" name="HomePage">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>900</width><height>640</height></rect></property>
+  <layout class="QVBoxLayout" name="homeLayout">
+   <property name="spacing"><number>10</number></property>
+   <property name="leftMargin"><number>28</number></property>
+   <property name="topMargin"><number>24</number></property>
+   <property name="rightMargin"><number>28</number></property>
+   <property name="bottomMargin"><number>24</number></property>
+   <item>
+    <widget class="QLabel" name="pageTitle">
+     <property name="text"><string>Bienvenido a SongScanner</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="pageSubtitle">
+     <property name="text"><string>Separa canciones en pistas, transcríbelas a MIDI, visualízalas y escúchalas sintetizadas. Todo en tu ordenador.</string></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="homeTabs">
+     <property name="currentIndex"><number>0</number></property>
+     <property name="pills" stdset="0"><bool>true</bool></property>
+     <widget class="QWidget" name="manualTab">
+      <attribute name="icon"><iconset theme="presentation" resource="../resources/resources.qrc"><normaloff>:/icons/presentation.svg</normaloff>:/icons/presentation.svg</iconset></attribute>
+      <attribute name="title"><string>Manual</string></attribute>
+      <layout class="QVBoxLayout" name="manualLayout">
+       <item>
+        <widget class="SlideViewer" name="manualViewer" native="true"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="videoTab">
+      <attribute name="icon"><iconset theme="play" resource="../resources/resources.qrc"><normaloff>:/icons/play.svg</normaloff>:/icons/play.svg</iconset></attribute>
+      <attribute name="title"><string>Vídeo</string></attribute>
+      <layout class="QVBoxLayout" name="videoLayout">
+       <item>
+        <widget class="VideoPlayer" name="videoPlayer" native="true"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="faqTab">
+      <attribute name="icon"><iconset theme="circle-help" resource="../resources/resources.qrc"><normaloff>:/icons/circle-help.svg</normaloff>:/icons/circle-help.svg</iconset></attribute>
+      <attribute name="title"><string>Preguntas frecuentes</string></attribute>
+      <layout class="QVBoxLayout" name="faqLayout">
+       <item>
+        <widget class="DocViewer" name="faqViewer" native="true"/>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>VideoPlayer</class>
+   <extends>QWidget</extends>
+   <header>app.gui.widgets.video_player</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>SlideViewer</class>
+   <extends>QWidget</extends>
+   <header>app.gui.widgets.slide_viewer</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>DocViewer</class>
+   <extends>QWidget</extends>
+   <header>app.gui.widgets.doc_viewer</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="../resources/resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

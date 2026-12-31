@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LibraryPage</class>
+ <widget class="QWidget" name="LibraryPage">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>900</width><height>640</height></rect></property>
+  <layout class="QVBoxLayout" name="libraryLayout">
+   <property name="spacing"><number>12</number></property>
+   <property name="leftMargin"><number>28</number></property>
+   <property name="topMargin"><number>24</number></property>
+   <property name="rightMargin"><number>28</number></property>
+   <property name="bottomMargin"><number>24</number></property>
+   <item>
+    <layout class="QHBoxLayout" name="headerLayout">
+     <item>
+      <widget class="QLabel" name="pageTitle">
+       <property name="text"><string>Biblioteca</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="titleGap">
+       <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+       <property name="sizeType"><enum>QSizePolicy::Policy::Fixed</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>18</width><height>10</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QToolButton" name="songsViewButton">
+       <property name="text"><string>Canciones separadas</string></property>
+       <property name="toolTip"><string>Las canciones que has procesado con «Procesar»</string></property>
+       <property name="icon"><iconset theme="music" resource="../resources/resources.qrc"><normaloff>:/icons/music.svg</normaloff>:/icons/music.svg</iconset></property>
+       <property name="toolButtonStyle"><enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum></property>
+       <property name="checkable"><bool>true</bool></property>
+       <property name="checked"><bool>true</bool></property>
+       <property name="stepButton" stdset="0"><bool>true</bool></property>
+       <attribute name="buttonGroup"><string notr="true">libraryViewGroup</string></attribute>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="evaluationsViewButton">
+       <property name="text"><string>Evaluaciones</string></property>
+       <property name="toolTip"><string>Las evaluaciones guardadas: una carpeta por evaluación, con sus modelos y, en cada modelo, sus canciones</string></property>
+       <property name="icon"><iconset theme="flask-conical" resource="../resources/resources.qrc"><normaloff>:/icons/flask-conical.svg</normaloff>:/icons/flask-conical.svg</iconset></property>
+       <property name="toolButtonStyle"><enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum></property>
+       <property name="checkable"><bool>true</bool></property>
+       <property name="stepButton" stdset="0"><bool>true</bool></property>
+       <attribute name="buttonGroup"><string notr="true">libraryViewGroup</string></attribute>
+      </widget>
+     </item>
+     <item>
+      <spacer name="headerSpacer">
+       <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="searchEdit">
+       <property name="minimumSize"><size><width>240</width><height>0</height></size></property>
+       <property name="placeholderText"><string>Buscar canción…</string></property>
+       <property name="clearButtonEnabled"><bool>true</bool></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="refreshButton">
+       <property name="toolTip"><string>Volver a leer la biblioteca</string></property>
+       <property name="icon"><iconset theme="refresh-cw" resource="../resources/resources.qrc"><normaloff>:/icons/refresh-cw.svg</normaloff>:/icons/refresh-cw.svg</iconset></property>
+       <property name="iconSize"><size><width>20</width><height>20</height></size></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QSplitter" name="librarySplitter">
+     <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+     <property name="childrenCollapsible"><bool>false</bool></property>
+     <widget class="QStackedWidget" name="listStack">
+      <widget class="QWidget" name="songsPage">
+       <layout class="QVBoxLayout" name="songsPageLayout">
+        <property name="leftMargin"><number>0</number></property>
+        <property name="topMargin"><number>0</number></property>
+        <property name="rightMargin"><number>0</number></property>
+        <property name="bottomMargin"><number>0</number></property>
+        <item>
+         <widget class="QListWidget" name="songList">
+          <property name="iconSize"><size><width>22</width><height>22</height></size></property>
+          <property name="alternatingRowColors"><bool>false</bool></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="evaluationsPage">
+       <layout class="QVBoxLayout" name="evaluationsPageLayout">
+        <property name="leftMargin"><number>0</number></property>
+        <property name="topMargin"><number>0</number></property>
+        <property name="rightMargin"><number>0</number></property>
+        <property name="bottomMargin"><number>0</number></property>
+        <item>
+         <widget class="QTreeWidget" name="evaluationTree">
+          <property name="iconSize"><size><width>20</width><height>20</height></size></property>
+          <property name="headerHidden"><bool>true</bool></property>
+          <property name="uniformRowHeights"><bool>true</bool></property>
+          <property name="animated"><bool>true</bool></property>
+          <column><property name="text"><string notr="true">1</string></property></column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+     <widget class="QGroupBox" name="detailsBox">
+      <property name="title"><string>Canción seleccionada</string></property>
+      <layout class="QVBoxLayout" name="detailsLayout">
+       <item>
+        <layout class="QHBoxLayout" name="titleRow">
+         <property name="spacing"><number>12</number></property>
+         <item>
+          <widget class="QLabel" name="songTitleLabel">
+           <property name="text"><string>Elige una canción de la lista</string></property>
+           <property name="wordWrap"><bool>true</bool></property>
+           <property name="styleSheet"><string notr="true">font-size: 14pt; font-weight: 600;</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="transcribedLabel">
+           <property name="text"><string/></property>
+           <property name="toolTip"><string>Con MIDI hay piano roll, partitura y sonido sintetizado en el reproductor</string></property>
+           <property name="role" stdset="0"><string notr="true">accent</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="titleSpacer">
+           <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>10</width><height>10</height></size></property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLabel" name="songInfoLabel">
+         <property name="text"><string/></property>
+         <property name="wordWrap"><bool>true</bool></property>
+         <property name="role" stdset="0"><string notr="true">muted</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="separationLabel">
+         <property name="text"><string>Separación (algoritmo con el que se separó)</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QWidget" name="separationButtons">
+         <property name="toolTip"><string>Cada botón es una separación guardada de esta canción</string></property>
+         <layout class="QVBoxLayout" name="separationButtonsLayout">
+          <property name="spacing"><number>6</number></property>
+          <property name="leftMargin"><number>0</number></property>
+          <property name="topMargin"><number>0</number></property>
+          <property name="rightMargin"><number>0</number></property>
+          <property name="bottomMargin"><number>0</number></property>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="detailsSpacer">
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="deleteEvaluationButton">
+         <property name="text"><string>Borrar evaluación…</string></property>
+         <property name="toolTip"><string>Borra de la biblioteca la evaluación elegida y sus audios (los informes de «Evaluaciones anteriores» se quedan)</string></property>
+         <property name="icon"><iconset theme="trash-2" resource="../resources/resources.qrc"><normaloff>:/icons/trash-2.svg</normaloff>:/icons/trash-2.svg</iconset></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="openButton">
+         <property name="enabled"><bool>false</bool></property>
+         <property name="text"><string>Abrir en el reproductor</string></property>
+         <property name="icon"><iconset theme="play" resource="../resources/resources.qrc"><normaloff>:/icons/play.svg</normaloff>:/icons/play.svg</iconset></property>
+         <property name="accent" stdset="0"><bool>true</bool></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="../resources/resources.qrc"/>
+ </resources>
+ <connections/>
+ <buttongroups>
+  <buttongroup name="libraryViewGroup"/>
+ </buttongroups>
+</ui>

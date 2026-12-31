@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ChainEditor</class>
+ <widget class="QFrame" name="ChainEditor">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>640</width><height>320</height></rect></property>
+  <property name="windowTitle"><string>Separadores encadenados</string></property>
+  <layout class="QVBoxLayout" name="chainLayout">
+   <property name="spacing"><number>8</number></property>
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+   <item>
+    <layout class="QHBoxLayout" name="chainHeader">
+     <item>
+      <widget class="QLabel" name="chainTitleLabel">
+       <property name="text"><string>Modelo 1</string></property>
+       <property name="styleSheet"><string notr="true">font-weight: 600; font-size: 11pt;</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="chainSummaryLabel">
+       <property name="text"><string/></property>
+       <property name="role" stdset="0"><string notr="true">accent</string></property>
+       <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Preferred"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property>
+       <property name="wordWrap"><bool>true</bool></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="removeChainButton">
+       <property name="toolTip"><string>Quitar este modelo de la comparación</string></property>
+       <property name="icon"><iconset theme="trash-2" resource="../resources/resources.qrc"><normaloff>:/icons/trash-2.svg</normaloff>:/icons/trash-2.svg</iconset></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="stepsLayout">
+     <property name="spacing"><number>8</number></property>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="addStepRow">
+     <item>
+      <widget class="QPushButton" name="addStepButton">
+       <property name="text"><string>Encadenar otro separador</string></property>
+       <property name="toolTip"><string>El siguiente separador trabaja sobre «Otros instrumentos» del paso anterior y añade (o refuerza) las pistas que marques.</string></property>
+       <property name="icon"><iconset theme="link" resource="../resources/resources.qrc"><normaloff>:/icons/link.svg</normaloff>:/icons/link.svg</iconset></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="addStepSpacer">
+       <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="../resources/resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

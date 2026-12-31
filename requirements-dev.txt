@@ -1,0 +1,5 @@
+# Desarrollo y tests
+-r requirements.txt
+pytest
+uv==0.13.8                      # make_installer.py: comprueba las licencias de Windows y Linux
+pillow                          # make_installer.py: icono de SongScanner-Setup.exe

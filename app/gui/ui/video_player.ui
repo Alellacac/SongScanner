@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>VideoPlayer</class>
+ <widget class="QWidget" name="VideoPlayer">
+  <property name="windowTitle"><string>Vídeo</string></property>
+  <layout class="QVBoxLayout" name="videoPlayerLayout">
+   <property name="spacing"><number>10</number></property>
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+   <item>
+    <widget class="QStackedWidget" name="videoStack">
+     <property name="currentIndex"><number>0</number></property>
+     <widget class="QWidget" name="emptyPage">
+      <layout class="QVBoxLayout" name="emptyLayout">
+       <item>
+        <widget class="QLabel" name="emptyIcon">
+         <property name="themeIcon" stdset="0"><string notr="true">video-off</string></property>
+         <property name="themeIconSize" stdset="0"><number>48</number></property>
+         <property name="alignment"><set>Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignBottom</set></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="emptyLabel">
+         <property name="text"><string>El vídeo explicativo estará aquí muy pronto.</string></property>
+         <property name="alignment"><set>Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignTop</set></property>
+         <property name="wordWrap"><bool>true</bool></property>
+         <property name="role" stdset="0"><string notr="true">muted</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="videoPage">
+      <layout class="QVBoxLayout" name="videoPageLayout">
+       <property name="leftMargin"><number>0</number></property>
+       <property name="topMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+       <property name="bottomMargin"><number>0</number></property>
+       <item>
+        <widget class="QVideoWidget" name="videoSurface" native="true">
+         <property name="toolTip"><string>Doble clic: pantalla completa</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="videoControls">
+     <layout class="QHBoxLayout" name="videoControlsLayout">
+      <property name="spacing"><number>8</number></property>
+      <property name="leftMargin"><number>0</number></property>
+      <property name="topMargin"><number>0</number></property>
+      <property name="rightMargin"><number>0</number></property>
+      <property name="bottomMargin"><number>0</number></property>
+      <item>
+       <widget class="QToolButton" name="backButton">
+        <property name="toolTip"><string>Atrás 10 s (←)</string></property>
+        <property name="icon"><iconset theme="rotate-ccw" resource="../resources/resources.qrc"><normaloff>:/icons/rotate-ccw.svg</normaloff>:/icons/rotate-ccw.svg</iconset></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QToolButton" name="playButton">
+        <property name="toolTip"><string>Reproducir / pausa (Espacio)</string></property>
+        <property name="icon"><iconset theme="play" resource="../resources/resources.qrc"><normaloff>:/icons/play.svg</normaloff>:/icons/play.svg</iconset></property>
+        <property name="iconSize"><size><width>22</width><height>22</height></size></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QToolButton" name="forwardButton">
+        <property name="toolTip"><string>Adelante 10 s (→)</string></property>
+        <property name="icon"><iconset theme="rotate-cw" resource="../resources/resources.qrc"><normaloff>:/icons/rotate-cw.svg</normaloff>:/icons/rotate-cw.svg</iconset></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="timeLabel">
+        <property name="text"><string notr="true">00:00 / 00:00</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QSlider" name="positionSlider">
+        <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+        <property name="maximum"><number>0</number></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QToolButton" name="muteButton">
+        <property name="toolTip"><string>Silenciar</string></property>
+        <property name="icon"><iconset theme="volume-2" resource="../resources/resources.qrc"><normaloff>:/icons/volume-2.svg</normaloff>:/icons/volume-2.svg</iconset></property>
+        <property name="checkable"><bool>true</bool></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QSlider" name="volumeSlider">
+        <property name="maximumSize"><size><width>110</width><height>16777215</height></size></property>
+        <property name="toolTip"><string>Volumen del vídeo</string></property>
+        <property name="maximum"><number>100</number></property>
+        <property name="value"><number>80</number></property>
+        <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QToolButton" name="fullscreenButton">
+        <property name="toolTip"><string>Pantalla completa (F) · Esc para salir</string></property>
+        <property name="icon"><iconset theme="maximize" resource="../resources/resources.qrc"><normaloff>:/icons/maximize.svg</normaloff>:/icons/maximize.svg</iconset></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>QVideoWidget</class>
+   <extends>QWidget</extends>
+   <header>PySide6.QtMultimediaWidgets</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="../resources/resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

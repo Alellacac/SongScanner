@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>HistoryDialog</class>
+ <widget class="QDialog" name="HistoryDialog">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>880</width><height>520</height></rect></property>
+  <property name="windowTitle"><string>Evaluaciones anteriores</string></property>
+  <layout class="QVBoxLayout" name="historyLayout">
+   <item>
+    <widget class="QLabel" name="historyHelp">
+     <property name="text"><string>Evaluaciones guardadas en este equipo. Elige una para ver sus resultados, o varias (Ctrl + clic) para compararlas. No se vuelve a calcular nada.</string></property>
+     <property name="wordWrap"><bool>true</bool></property>
+     <property name="role" stdset="0"><string notr="true">muted</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLineEdit" name="historySearchEdit">
+     <property name="placeholderText"><string>Buscar por dataset o modelo…</string></property>
+     <property name="clearButtonEnabled"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="historyTable">
+     <property name="editTriggers"><set>QAbstractItemView::EditTrigger::NoEditTriggers</set></property>
+     <property name="selectionMode"><enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum></property>
+     <property name="selectionBehavior"><enum>QAbstractItemView::SelectionBehavior::SelectRows</enum></property>
+     <property name="alternatingRowColors"><bool>true</bool></property>
+     <property name="sortingEnabled"><bool>true</bool></property>
+     <property name="wordWrap"><bool>false</bool></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="historyButtons">
+     <item>
+      <widget class="QLabel" name="historyCountLabel">
+       <property name="text"><string/></property>
+       <property name="role" stdset="0"><string notr="true">muted</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="historySpacer">
+       <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="refreshHistoryButton">
+       <property name="text"><string>Actualizar</string></property>
+       <property name="icon"><iconset theme="refresh-cw" resource="../resources/resources.qrc"><normaloff>:/icons/refresh-cw.svg</normaloff>:/icons/refresh-cw.svg</iconset></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="historyFolderButton">
+       <property name="text"><string>Abrir carpeta</string></property>
+       <property name="icon"><iconset theme="folder-open" resource="../resources/resources.qrc"><normaloff>:/icons/folder-open.svg</normaloff>:/icons/folder-open.svg</iconset></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="closeHistoryButton">
+       <property name="text"><string>Cerrar</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="loadHistoryButton">
+       <property name="text"><string>Cargar</string></property>
+       <property name="icon"><iconset theme="upload" resource="../resources/resources.qrc"><normaloff>:/icons/upload.svg</normaloff>:/icons/upload.svg</iconset></property>
+       <property name="accent" stdset="0"><bool>true</bool></property>
+       <property name="default"><bool>true</bool></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="../resources/resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

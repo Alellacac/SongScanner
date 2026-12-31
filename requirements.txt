@@ -1,0 +1,29 @@
+# SongScanner: dependencias de la aplicación. Las versiones exactas de todo (también lo transitivo): requirements.lock
+# Para los tests: pip install -r requirements-dev.txt
+#
+# PyTorch (SCNet, Mega 53, Spleeter): instálalo ANTES, en su versión SOLO CPU (la build rechaza la de CUDA):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+PySide6==6.9.3             # interfaz (LGPL-3.0)
+qt-material==2.17          # tema de la interfaz (BSD-2-Clause)
+python-dotenv==1.2.4
+numpy==1.26.4              # numpy<2 obligatorio por Basic Pitch
+scipy
+setuptools<81              # pkg_resources, lo importa resampy
+
+# transcripción y MIDI
+basic-pitch==0.4.0         # en Windows arrastra TensorFlow (no se usa: la build lo excluye)
+onnxruntime                # motor de Basic Pitch (sin TensorFlow)
+librosa==0.11.0
+resampy<0.4.3
+soundfile
+mir_eval
+pretty-midi==0.2.11.post0
+mido==1.3.3
+
+# partituras y síntesis
+music21==10.5.0
+pyfluidsynth==1.4.0        # necesita la librería nativa FluidSynth (Linux: libfluidsynth3 / Windows: la descarga la app)
+
+# evaluación (SDR de museval). Va con la aplicación: la versión instalada no tiene pip para instalarlo después
+museval==0.4.1

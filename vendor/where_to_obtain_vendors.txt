@@ -1,0 +1,5 @@
+ffmpeg (va DENTRO del instalador; versión fijada en installer/ffmpeg.lock.json, ver VERSIONES.md):
+	python scripts/fetch_ffmpeg.py            descarga la rama fijada (FFMPEG_BRANCH) de BtbN, LGPL, Windows + Linux,
+	                                          deja ffmpeg.exe, ffmpeg y LICENSE.txt aquí y escribe el .json
+	python scripts/fetch_ffmpeg.py --from-vendor   fija los binarios que ya hay aquí
+	Guarda una copia de esta carpeta: BtbN recompila a diario y borra las ramas antiguas.

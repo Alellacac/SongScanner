@@ -1,0 +1,242 @@
+/*
+ * SongScanner · retoques propios ENCIMA de qt-material.
+ *
+ * Es una plantilla: $primary, $accent, $text, $input_text, $background, $surface, $border,
+ * $sidebar, $icon, $danger, $warning, $success se sustituyen; también los calculados $muted (texto
+ * atenuado), $on_primary y $on_accent (blanco o negro según el contraste). Se sustituyen por los colores de la paleta
+ * (app/gui/theme_config.py + lo elegido en Opciones). Si añades un color a la paleta, ya puedes
+ * usarlo aquí como $nombre.
+ *
+ * Selectores útiles:
+ *   QFrame#sideBar          → widget con objectName «sideBar» (el nombre que le das en Designer)
+ *   *[accent="true"]        → widgets con la propiedad dinámica accent = true (Designer: + verde)
+ *   *[role="muted"]         → textos secundarios
+ */
+
+/* ---------- qt-material pone borde a todos los QFrame (y QLabel hereda de QFrame) ---------- */
+QFrame, QLabel { border: none; }
+QLabel { background: transparent; }
+QScrollArea, QScrollArea > QWidget > QWidget { background: transparent; }
+QStackedWidget, QStackedWidget > QWidget { background: $background; }
+/* Las páginas principales son transparentes: detrás se ve el fondo animado (app/gui/widgets/particles.py).
+   El reproductor no: ahí el fondo es liso y no se anima. */
+QStackedWidget#contentStack > QWidget { background: transparent; }
+QStackedWidget#contentStack > QMainWindow#PlayerPage { background: $background; }
+
+/* ---------- botones con icono ----------
+   qt-material les pone bordes laterales de 12 px en cada estado (hover, pressed, checked, focus). Hay que
+   volver a definir el borde EN TODOS los estados; si no, al marcarlos cambian de forma y recortan el texto. */
+QToolButton, QToolButton:hover, QToolButton:pressed, QToolButton:checked, QToolButton:focus {
+    border: 1px solid transparent; border-radius: 14px; margin: 1px; padding: 4px 10px; height: 22px;
+}
+/* Los que se pueden marcar (Ondas / Piano roll / Partitura, pasos, Lectura rápida / Tabla…) llevan borde
+   aunque no estén marcados: así todos los botones de la aplicación tienen la misma forma de «píldora». */
+QToolButton:checkable { border-color: $border; font-weight: 600; }
+/* Botones de texto que no se marcan (Guardar imagen, Anterior / Siguiente / Pantalla completa del manual…):
+   también con borde, para que todos los botones con texto sean iguales. */
+QToolButton#saveChartButton, QToolButton#zoomFitButton,
+QToolButton#prevButton, QToolButton#nextButton, QToolButton#presentButton { border-color: $border; font-weight: 600; }
+QToolButton#saveChartButton:hover, QToolButton#zoomFitButton:hover,
+QToolButton#prevButton:hover, QToolButton#nextButton:hover, QToolButton#presentButton:hover { border-color: $primary; }
+QToolButton          { background: transparent; color: $text; }
+QToolButton:focus    { background: transparent; }
+QToolButton:hover    { background: $surface; border-color: $border; }
+QToolButton:pressed  { background: $border; }
+QToolButton:checked  { background: $primary; color: $on_primary; border-color: $primary; }
+QToolButton:checked:hover { background: $accent; border-color: $accent; color: $on_accent; }
+QToolButton:disabled { color: $muted; }
+QToolBar QToolButton { padding: 4px 10px; }
+
+/* ---------- menú lateral ---------- */
+QFrame#sideBar { background: $sidebar; border-right: 1px solid $border; border-radius: 0; }
+QFrame#sideBar QToolButton, QFrame#sideBar QToolButton:hover, QFrame#sideBar QToolButton:pressed,
+QFrame#sideBar QToolButton:checked, QFrame#sideBar QToolButton:focus {
+    border: none; border-left: 3px solid transparent; border-radius: 12px;
+    padding: 8px 2px; margin: 2px 8px; font-size: 11px; height: 52px;
+}
+QFrame#sideBar QToolButton         { color: $text; background: transparent; }
+QFrame#sideBar QToolButton:hover   { background: $surface; }
+QFrame#sideBar QToolButton:checked { background: $surface; color: $accent; border-left: 3px solid $accent; }
+QToolButton#exitButton { color: $danger; }
+
+/* ---------- tablas y listas ---------- */
+QHeaderView::section { text-transform: none; padding: 4px 8px; font-weight: 600; }
+QTableView { gridline-color: $border; alternate-background-color: $surface; }
+QTableView::item { min-height: 26px; }
+QListView::item  { min-height: 26px; }
+/* Casillas sin marcar visibles también en el tema oscuro. */
+QListView::indicator:unchecked, QTreeView::indicator:unchecked {
+    image: none; width: 14px; height: 14px;
+    border: 2px solid $muted; border-radius: 4px; background: transparent;
+}
+
+/* ---------- textos ---------- */
+QLabel#pageTitle    { font-size: 26px; font-weight: 600; color: $text; }
+QLabel#pageSubtitle { color: $accent; }
+*[role="muted"]     { color: $muted; }
+
+/* ---------- botones normales (QPushButton): la misma píldora que los botones de pasos ----------
+   Atrás, Encadenar otro separador, Añadir modelo, Examinar…, Evaluaciones anteriores, los de las ventanas… */
+QPushButton, QPushButton:hover, QPushButton:pressed, QPushButton:focus, QPushButton:disabled {
+    border: 1px solid $border; border-radius: 16px; padding: 6px 16px; min-height: 20px;
+    font-weight: 600; text-transform: none;
+}
+QPushButton          { background: transparent; color: $text; }
+QPushButton:hover    { background: $surface; border-color: $primary; color: $text; }
+QPushButton:pressed  { background: $border; }
+QPushButton:focus    { border-color: $primary; }
+QPushButton:disabled { color: $muted; border-color: $border; background: transparent; }
+
+/* ---------- botón principal de cada pantalla ---------- */
+QPushButton[accent="true"] {
+    background: $primary; color: $on_primary; border: 1px solid $primary; font-weight: 600;
+}
+QPushButton[accent="true"]:hover    { background: $accent; border-color: $accent; color: $on_accent; }
+QPushButton[accent="true"]:disabled { background: $surface; color: $border; border-color: $border; }
+
+/* ---------- tarjetas ---------- */
+QGroupBox { background: $surface; border: 1px solid $border; border-radius: 12px; margin-top: 18px; padding-top: 18px; }
+QGroupBox::title { color: $accent; subcontrol-origin: margin; left: 14px; padding: 0 4px; }
+QFrame#dropArea { border: 2px dashed $border; border-radius: 14px; background: $background; }
+QFrame#dropArea[hover="true"] { border-color: $accent; }
+
+/* ---------- reproductor ---------- */
+QDockWidget { text-transform: none; border: 1px solid $border; }
+QDockWidget::title { background: $surface; color: $text; padding: 6px 10px; }
+QFrame#trackControls { background: $surface; border-right: 1px solid $border; border-radius: 0; }
+QLabel#trackName { font-weight: 600; font-size: 14px; }
+QToolBar { background: $sidebar; border-bottom: 1px solid $border; spacing: 4px; padding: 3px; }
+QSlider::sub-page:horizontal { background: $accent; }
+
+/* ---------- ventanita de progreso ---------- */
+QFrame#JobPanel { background: $surface; border: 1px solid $accent; border-radius: 14px; }
+QLabel#jobTitle { font-weight: 600; color: $text; }
+
+/* ---------- opciones ---------- */
+QWidget#envRow, QGroupBox > QWidget#envRow { background: transparent; }
+QPushButton[colorSwatch="true"], QPushButton[colorSwatch="true"]:hover {
+    border: 2px solid $border; border-radius: 13px; min-width: 70px; height: 26px; padding: 0 8px;
+}
+
+/* ---------- estados ---------- */
+QLabel[state="busy"]  { color: $warning; }
+QLabel[state="ready"] { color: $success; }
+QLabel[state="error"] { color: $danger; }
+
+/* ---------- pestañas ---------- */
+QTabBar::tab { text-transform: none; padding: 6px 12px; }
+
+/* ---------- texto en color de acento (como el subtítulo de Inicio) ----------
+   Cualquier QLabel con la propiedad dinámica role = accent (Designer: + → String → role = accent). */
+*[role="accent"]    { color: $accent; }
+
+/* ---------- tarjetas de modelo y pasos de una cadena (Evaluar / Procesar) ---------- */
+QFrame[card="true"] { background: $background; border: 1px solid $border; border-radius: 10px; padding: 6px; }
+QFrame#ChainStep    { background: transparent; border: 1px dashed $border; border-radius: 8px; }
+QFrame#ChainEditor  { background: transparent; border: none; }
+
+/* ---------- pestañas con aspecto de botones (como Ondas / Piano roll / Partitura) ----------
+   Cualquier QTabWidget con la propiedad dinámica pills = true. qt-material dibuja las pestañas con bordes en cada
+   estado; aquí se redefinen TODOS los estados para que queden como botones separados con el recuadro azul. */
+QTabWidget[pills="true"]::pane { border: none; border-top: 1px solid $border; top: -1px; }
+QTabWidget[pills="true"] > QTabBar::tab,
+QTabWidget[pills="true"] > QTabBar::tab:hover,
+QTabWidget[pills="true"] > QTabBar::tab:selected,
+QTabWidget[pills="true"] > QTabBar::tab:!selected {
+    border: 1px solid transparent; border-radius: 7px; margin: 0 6px 8px 0; padding: 6px 14px;
+    min-width: 0; height: 22px; text-transform: none;
+}
+QTabWidget[pills="true"] > QTabBar::tab          { background: transparent; color: $text; }
+QTabWidget[pills="true"] > QTabBar::tab:hover    { background: $surface; border-color: $border; }
+QTabWidget[pills="true"] > QTabBar::tab:selected { background: $primary; color: $on_primary; border-color: $primary; }
+
+/* ---------- selectores (QComboBox) ----------
+   Definidos aquí en TODOS los estados para no depender de cómo los dibuje qt-material en cada sistema
+   (en Windows podían salir grises con degradado). La flecha es el icono chevron-down ya coloreado. */
+QComboBox, QComboBox:editable, QComboBox:!editable, QComboBox:focus, QComboBox:on, QComboBox:hover {
+    background: $field; color: $input_text;
+    border: 1px solid $border; border-radius: 7px;
+    padding: 4px 30px 4px 10px; min-height: 22px; margin: 0;
+    selection-background-color: $primary; selection-color: $on_primary;
+}
+QComboBox:hover { border-color: $muted; }
+QComboBox:focus, QComboBox:on { border-color: $primary; }
+QComboBox:disabled { color: $muted; background: transparent; border-color: $border; }
+QComboBox::drop-down {
+    subcontrol-origin: padding; subcontrol-position: center right;
+    width: 26px; border: none; background: transparent;
+}
+QComboBox::down-arrow, QComboBox::down-arrow:on, QComboBox::down-arrow:hover {
+    image: url($icon_dir/chevron-down.svg); width: 14px; height: 14px; margin-right: 8px;
+}
+QComboBox::down-arrow:disabled { image: none; }
+QComboBox QAbstractItemView {
+    background: $surface; color: $text; border: 1px solid $border; border-radius: 6px;
+    padding: 4px; outline: none;
+    selection-background-color: $primary; selection-color: $on_primary;
+}
+QComboBox QAbstractItemView::item { min-height: 26px; padding: 2px 8px; border-radius: 4px; }
+QComboBox QAbstractItemView::item:hover { background: $border; color: $text; }
+QComboBox QAbstractItemView::item:selected { background: $primary; color: $on_primary; }
+
+/* ---------- etiqueta de tamaño previsto (Procesar / Evaluar, arriba a la derecha) ---------- */
+QFrame#sizeBadge { background: $surface; border: 1px solid $border; border-radius: 16px; }
+QFrame#sizeBadge QLabel { background: transparent; }
+
+/* ---------- pantallas por pasos (Procesar, Evaluar) y por secciones (Opciones) ---------- */
+QLabel[stepTitle="true"] { font-size: 18px; font-weight: 600; color: $text; }
+QLabel[stepIcon="true"]  { background: $surface; border: 1px solid $border; border-radius: 14px;
+                           min-width: 52px; max-width: 52px; min-height: 52px; max-height: 52px; qproperty-alignment: AlignCenter; }
+QToolButton[stepButton="true"], QToolButton[stepButton="true"]:hover, QToolButton[stepButton="true"]:checked {
+    padding: 6px 16px; border-radius: 16px; font-weight: 600; height: 20px;
+}
+QToolButton[stepButton="true"]          { border: 1px solid $border; }
+QToolButton[stepButton="true"]:checked  { background: $primary; color: $on_primary; border-color: $primary; }
+QFrame#sectionNav { background: $surface; border: 1px solid $border; border-radius: 14px; }
+QFrame#sectionNav QToolButton { text-align: left; }
+
+/* ---------- listas con forma de botones (biblioteca, índice del manual) ----------
+   pillList = true (propiedad dinámica). La altura de cada fila la pone el código (widgets/pill_list.py):
+   si solo se pusiera aquí, las filas con icono se montarían unas encima de otras. */
+QListView[pillList="true"] { background: transparent; border: none; outline: none;
+                             selection-background-color: $primary; selection-color: $on_primary; }
+QListView[pillList="true"]::item {
+    border: 1px solid $border; border-radius: 14px; padding: 2px 12px; color: $text; background: transparent;
+    selection-color: $on_primary;
+}
+QListView[pillList="true"]::item:hover    { background: $surface; border-color: $primary; }
+QListView[pillList="true"]::item:selected, QListView[pillList="true"]::item:selected:focus,
+QListView[pillList="true"]::item:selected:active, QListView[pillList="true"]::item:selected:!active {
+    background: $primary; color: $on_primary; border-color: $primary;
+    selection-background-color: $primary; selection-color: $on_primary;
+}
+
+/* ---------- textos largos (manual y preguntas frecuentes) ---------- */
+QTextBrowser { color: $text; background: $surface; border: 1px solid $border; border-radius: 10px; }
+
+/* ---------- base común: así todo sigue el tema aunque qt-material no esté o falle ---------- */
+QDialog, QMessageBox, QColorDialog, QFileDialog { background: $background; color: $text; }
+QMessageBox QLabel, QDialog QLabel { color: $text; background: transparent; }
+QLabel { color: $text; }
+QToolTip { background: $surface; color: $text; border: 1px solid $border; }
+QLineEdit, QSpinBox, QDoubleSpinBox, QPlainTextEdit, QTextEdit {
+    background: $field; color: $input_text; border: 1px solid $border; border-radius: 7px;
+    selection-background-color: $primary; selection-color: $on_primary;
+}
+QLineEdit, QSpinBox, QDoubleSpinBox { padding: 4px 8px; min-height: 22px; }
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QPlainTextEdit:focus, QTextEdit:focus { border-color: $primary; }
+QLineEdit:disabled, QSpinBox:disabled { color: $muted; }
+QSpinBox::up-button, QSpinBox::down-button, QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {
+    subcontrol-origin: border; width: 20px; border: none; background: transparent;
+}
+QSpinBox::up-button, QDoubleSpinBox::up-button     { subcontrol-position: top right; }
+QSpinBox::down-button, QDoubleSpinBox::down-button { subcontrol-position: bottom right; }
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow       { image: url($icon_dir/chevron-up.svg); width: 12px; height: 12px; }
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow   { image: url($icon_dir/chevron-down.svg); width: 12px; height: 12px; }
+QTreeView, QTreeWidget, QListView, QListWidget, QTableView, QTableWidget {
+    background: $surface; color: $text; border: 1px solid $border; border-radius: 8px;
+    selection-background-color: $primary; selection-color: $on_primary;
+}
+QTreeView::item { min-height: 24px; }
+QHeaderView::section { background: $surface; color: $text; border: none; border-bottom: 1px solid $border; }
+QCheckBox, QRadioButton { color: $text; background: transparent; spacing: 8px; }

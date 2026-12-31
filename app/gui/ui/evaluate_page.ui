@@ -1,0 +1,1167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>EvaluatePage</class>
+ <widget class="QWidget" name="EvaluatePage">
+  <property name="windowTitle">
+   <string>Evaluar separadores</string>
+  </property>
+  <layout class="QVBoxLayout" name="evaluateLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="leftMargin">
+    <number>28</number>
+   </property>
+   <property name="topMargin">
+    <number>24</number>
+   </property>
+   <property name="rightMargin">
+    <number>28</number>
+   </property>
+   <property name="bottomMargin">
+    <number>16</number>
+   </property>
+   <item>
+    <layout class="QHBoxLayout" name="headerRow">
+     <property name="spacing">
+      <number>10</number>
+     </property>
+     <item>
+      <layout class="QVBoxLayout" name="titleColumn">
+       <property name="spacing">
+        <number>2</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="pageTitle">
+         <property name="text">
+          <string>Evaluar separadores</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="stepHintLabel">
+         <property name="text">
+          <string>Paso 1 de 3 · Elige la carpeta con las canciones y sus pistas reales</string>
+         </property>
+         <property name="role" stdset="0">
+          <string notr="true">accent</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <spacer name="headerSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QFrame" name="sizeBadge">
+       <property name="toolTip">
+        <string>Espacio en disco que ocuparían los audios separados si decides guardarlos (los informes se guardan siempre). Al pulsar «Evaluar» se te pregunta.</string>
+       </property>
+       <layout class="QHBoxLayout" name="sizeBadgeLayout">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <property name="leftMargin">
+         <number>12</number>
+        </property>
+        <property name="topMargin">
+         <number>6</number>
+        </property>
+        <property name="rightMargin">
+         <number>14</number>
+        </property>
+        <property name="bottomMargin">
+         <number>6</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="sizeIcon">
+          <property name="themeIcon" stdset="0">
+           <string notr="true">hard-drive</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="saveInfoLabel">
+          <property name="text">
+           <string>Elige un dataset para saber cuánto ocupará.</string>
+          </property>
+          <property name="role" stdset="0">
+           <string notr="true">accent</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="historyButton">
+       <property name="text">
+        <string>Evaluaciones anteriores</string>
+       </property>
+       <property name="toolTip">
+        <string>Abre la lista de evaluaciones guardadas para ver o comparar sus resultados sin volver a calcular</string>
+       </property>
+       <property name="icon">
+        <iconset theme="history" resource="../resources/resources.qrc">
+         <normaloff>:/icons/history.svg</normaloff>:/icons/history.svg</iconset>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="stepBar">
+     <property name="spacing">
+      <number>6</number>
+     </property>
+     <item>
+      <widget class="QToolButton" name="stepDatasetButton">
+       <property name="text">
+        <string>1 · Dataset</string>
+       </property>
+       <property name="icon">
+        <iconset theme="folder-open" resource="../resources/resources.qrc">
+         <normaloff>:/icons/folder-open.svg</normaloff>:/icons/folder-open.svg</iconset>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="toolButtonStyle">
+        <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">stepGroup</string>
+       </attribute>
+       <property name="stepButton" stdset="0">
+        <bool>true</bool>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="stepModelsButton">
+       <property name="text">
+        <string>2 · Modelos</string>
+       </property>
+       <property name="icon">
+        <iconset theme="layers" resource="../resources/resources.qrc">
+         <normaloff>:/icons/layers.svg</normaloff>:/icons/layers.svg</iconset>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="toolButtonStyle">
+        <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">stepGroup</string>
+       </attribute>
+       <property name="stepButton" stdset="0">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="stepRunButton">
+       <property name="text">
+        <string>3 · Evaluar</string>
+       </property>
+       <property name="icon">
+        <iconset theme="flask-conical" resource="../resources/resources.qrc">
+         <normaloff>:/icons/flask-conical.svg</normaloff>:/icons/flask-conical.svg</iconset>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="toolButtonStyle">
+        <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">stepGroup</string>
+       </attribute>
+       <property name="stepButton" stdset="0">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="stepResultsButton">
+       <property name="text">
+        <string>Resultados</string>
+       </property>
+       <property name="icon">
+        <iconset theme="chart-bar" resource="../resources/resources.qrc">
+         <normaloff>:/icons/chart-bar.svg</normaloff>:/icons/chart-bar.svg</iconset>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="toolButtonStyle">
+        <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">stepGroup</string>
+       </attribute>
+       <property name="stepButton" stdset="0">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="stepBarSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>10</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QStackedWidget" name="stepStack">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="datasetStep">
+      <layout class="QVBoxLayout" name="datasetStepLayout">
+       <property name="spacing">
+        <number>14</number>
+       </property>
+       <property name="leftMargin">
+        <number>4</number>
+       </property>
+       <property name="topMargin">
+        <number>8</number>
+       </property>
+       <property name="rightMargin">
+        <number>4</number>
+       </property>
+       <property name="bottomMargin">
+        <number>4</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="datasetStepHeader">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="datasetStepIcon">
+           <property name="themeIcon" stdset="0">
+            <string notr="true">folder-open</string>
+           </property>
+           <property name="stepIcon" stdset="0">
+            <bool>true</bool>
+           </property>
+           <property name="themeIconSize" stdset="0">
+            <number>30</number>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="datasetStepTextColumn">
+           <property name="spacing">
+            <number>2</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="datasetStepTitle">
+             <property name="text">
+              <string>¿Con qué canciones comparamos?</string>
+             </property>
+             <property name="stepTitle" stdset="0">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="datasetStepText">
+             <property name="text">
+              <string>Necesitas un dataset con los stems reales: una carpeta con una subcarpeta por canción (mixture.wav + vocals.wav, drums.wav, bass.wav, other.wav, como MUSDB18; o el formato de Slakh2100).</string>
+             </property>
+             <property name="role" stdset="0">
+              <string notr="true">muted</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="datasetBox">
+         <layout class="QVBoxLayout" name="datasetLayout">
+          <item>
+           <layout class="QHBoxLayout" name="datasetRow">
+            <item>
+             <widget class="QLineEdit" name="datasetEdit">
+              <property name="readOnly">
+               <bool>true</bool>
+              </property>
+              <property name="placeholderText">
+               <string>Elige la carpeta del dataset…</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="browseDatasetButton">
+              <property name="text">
+               <string>Examinar…</string>
+              </property>
+              <property name="icon">
+               <iconset theme="folder-open" resource="../resources/resources.qrc">
+                <normaloff>:/icons/folder-open.svg</normaloff>:/icons/folder-open.svg</iconset>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QLabel" name="datasetInfoLabel">
+            <property name="text">
+             <string>Todavía no has elegido un dataset.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="role" stdset="0">
+             <string notr="true">muted</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="stemsLabel">
+            <property name="text">
+             <string>Pistas que se evalúan (las del dataset)</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QListWidget" name="stemsList">
+            <property name="flow">
+             <enum>QListView::Flow::LeftToRight</enum>
+            </property>
+            <property name="isWrapping" stdset="0">
+             <bool>true</bool>
+            </property>
+            <property name="resizeMode">
+             <enum>QListView::ResizeMode::Adjust</enum>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="datasetStepSpacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>10</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="modelsStep">
+      <layout class="QVBoxLayout" name="modelsStepOuterLayout">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QScrollArea" name="modelsStepScroll">
+         <property name="frameShape">
+          <enum>QFrame::Shape::NoFrame</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="modelsStepContents">
+          <layout class="QVBoxLayout" name="modelsStepLayout">
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <property name="leftMargin">
+            <number>4</number>
+           </property>
+           <property name="topMargin">
+            <number>8</number>
+           </property>
+           <property name="rightMargin">
+            <number>4</number>
+           </property>
+           <property name="bottomMargin">
+            <number>4</number>
+           </property>
+           <item>
+            <layout class="QHBoxLayout" name="modelsStepHeader">
+             <property name="spacing">
+              <number>14</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="modelsStepIcon">
+               <property name="themeIcon" stdset="0">
+                <string notr="true">layers</string>
+               </property>
+               <property name="stepIcon" stdset="0">
+                <bool>true</bool>
+               </property>
+               <property name="themeIconSize" stdset="0">
+                <number>30</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="modelsStepTextColumn">
+               <property name="spacing">
+                <number>2</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="modelsStepTitle">
+                 <property name="text">
+                  <string>¿Qué modelos quieres probar?</string>
+                 </property>
+                 <property name="stepTitle" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="modelsStepText">
+                 <property name="text">
+                  <string>Cada tarjeta es un modelo. Puede ser un separador solo o varios encadenados, y en cada paso eliges con qué pistas te quedas. Con dos o más modelos verás quién gana en cada pista.</string>
+                 </property>
+                 <property name="role" stdset="0">
+                  <string notr="true">muted</string>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="modelsBox">
+             <layout class="QVBoxLayout" name="modelsOuterLayout">
+              <item>
+               <layout class="QVBoxLayout" name="modelsLayout">
+                <property name="spacing">
+                 <number>12</number>
+                </property>
+               </layout>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="addModelRow">
+                <item>
+                 <widget class="QPushButton" name="addModelButton">
+                  <property name="text">
+                   <string>Añadir modelo a la comparación</string>
+                  </property>
+                  <property name="icon">
+                   <iconset theme="plus" resource="../resources/resources.qrc">
+                    <normaloff>:/icons/plus.svg</normaloff>:/icons/plus.svg</iconset>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="addModelSpacer">
+                  <property name="orientation">
+                   <enum>Qt::Orientation::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>40</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <spacer name="modelsStepSpacer">
+             <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="runStep">
+      <layout class="QVBoxLayout" name="runStepLayout">
+       <property name="spacing">
+        <number>14</number>
+       </property>
+       <property name="leftMargin">
+        <number>4</number>
+       </property>
+       <property name="topMargin">
+        <number>8</number>
+       </property>
+       <property name="rightMargin">
+        <number>4</number>
+       </property>
+       <property name="bottomMargin">
+        <number>4</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="runStepHeader">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="runStepIcon">
+           <property name="themeIcon" stdset="0">
+            <string notr="true">flask-conical</string>
+           </property>
+           <property name="stepIcon" stdset="0">
+            <bool>true</bool>
+           </property>
+           <property name="themeIconSize" stdset="0">
+            <number>30</number>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="runStepTextColumn">
+           <property name="spacing">
+            <number>2</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="runStepTitle">
+             <property name="text">
+              <string>Últimos ajustes</string>
+             </property>
+             <property name="stepTitle" stdset="0">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="runStepText">
+             <property name="text">
+              <string>Puedes limitar el número de canciones para ir más rápido. Al pulsar «Evaluar» verás cuánto tardará y cuánto ocuparía guardar los audios, y decidirás si los guardas.</string>
+             </property>
+             <property name="role" stdset="0">
+              <string notr="true">muted</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="optionsBox">
+         <layout class="QFormLayout" name="optionsForm">
+          <item row="0" column="0">
+           <widget class="QLabel" name="limitLabel">
+            <property name="text">
+             <string>Canciones</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QSpinBox" name="limitSpin">
+            <property name="specialValueText">
+             <string>Todas</string>
+            </property>
+            <property name="maximum">
+             <number>9999</number>
+            </property>
+            <property name="toolTip">
+             <string>Cuántas canciones del dataset se usan (Todas = 0)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="musevalLabel">
+            <property name="text">
+             <string>Métrica</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QCheckBox" name="musevalCheck">
+            <property name="text">
+             <string>Calcular también el SDR de museval (el de los artículos; mucho más lento)</string>
+            </property>
+            <property name="toolTip">
+             <string>BSS Eval v4: permite un filtro de 512 coeficientes y mide por ventanas de 1 s. Es la cifra que publican los artículos con MUSDB18. Se instala con pip la primera vez (licencia MIT).</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <layout class="QHBoxLayout" name="runRow">
+            <item>
+             <widget class="QLabel" name="runSummaryLabel">
+              <property name="text">
+               <string />
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">muted</string>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                <horstretch>1</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="runTruthButton">
+              <property name="text">
+               <string>Evaluar</string>
+              </property>
+              <property name="icon">
+               <iconset theme="flask-conical" resource="../resources/resources.qrc">
+                <normaloff>:/icons/flask-conical.svg</normaloff>:/icons/flask-conical.svg</iconset>
+              </property>
+              <property name="accent" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="runStepSpacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>10</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="resultsStep">
+      <layout class="QVBoxLayout" name="resultsStepLayout">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QSplitter" name="resultsSplitter">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="childrenCollapsible">
+          <bool>false</bool>
+         </property>
+         <widget class="QTabWidget" name="resultTabs">
+          <property name="currentIndex">
+           <number>0</number>
+          </property>
+          <property name="pills" stdset="0">
+           <bool>true</bool>
+          </property>
+          <widget class="QWidget" name="compareTab">
+           <attribute name="icon">
+            <iconset theme="layers" resource="../resources/resources.qrc">
+             <normaloff>:/icons/layers.svg</normaloff>:/icons/layers.svg</iconset>
+           </attribute>
+           <attribute name="title">
+            <string>Comparativa</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="compareLayout">
+            <item>
+             <layout class="QHBoxLayout" name="compareControls">
+              <item>
+               <widget class="QLabel" name="compareMetricLabel">
+                <property name="text">
+                 <string>Medida</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="compareMetricCombo" />
+              </item>
+              <item>
+               <widget class="QLabel" name="compareTitleLabel">
+                <property name="text">
+                 <string>Todavía no hay resultados.</string>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+                <property name="role" stdset="0">
+                 <string notr="true">muted</string>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                  <horstretch>1</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="compareTable">
+              <property name="editTriggers">
+               <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+              </property>
+              <property name="selectionMode">
+               <enum>QAbstractItemView::SelectionMode::NoSelection</enum>
+              </property>
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QListWidget" name="verdictList">
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>130</height>
+               </size>
+              </property>
+              <property name="selectionMode">
+               <enum>QAbstractItemView::SelectionMode::NoSelection</enum>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="chartTab">
+           <attribute name="icon">
+            <iconset theme="chart-bar" resource="../resources/resources.qrc">
+             <normaloff>:/icons/chart-bar.svg</normaloff>:/icons/chart-bar.svg</iconset>
+           </attribute>
+           <attribute name="title">
+            <string>Gráficos</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="chartLayout">
+            <item>
+             <layout class="QHBoxLayout" name="chartControls">
+              <item>
+               <widget class="QComboBox" name="chartTypeCombo">
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                  <horstretch>2</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="chartMetricCombo" />
+              </item>
+              <item>
+               <widget class="QComboBox" name="chartModelCombo" />
+              </item>
+              <item>
+               <widget class="QToolButton" name="saveChartButton">
+                <property name="text">
+                 <string>Guardar imagen</string>
+                </property>
+                <property name="toolTip">
+                 <string>Guarda el gráfico como imagen PNG</string>
+                </property>
+                <property name="icon">
+                 <iconset theme="image" resource="../resources/resources.qrc">
+                  <normaloff>:/icons/image.svg</normaloff>:/icons/image.svg</iconset>
+                </property>
+                <property name="toolButtonStyle">
+                 <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="ChartWidget" name="chartView" native="true" />
+            </item>
+           </layout>
+          </widget>
+         </widget>
+         <widget class="QGroupBox" name="detailBox">
+          <property name="title">
+           <string>Detalle de un modelo</string>
+          </property>
+          <layout class="QVBoxLayout" name="detailLayout">
+           <item>
+            <widget class="QComboBox" name="modelResultCombo">
+             <property name="toolTip">
+              <string>Modelo del que se enseña el detalle</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="detailButtons">
+             <item>
+              <widget class="QToolButton" name="detailQuickButton">
+               <property name="text">
+                <string>Lectura rápida</string>
+               </property>
+               <property name="toolTip">
+                <string>Cada medida con su rango normal y un punto de color</string>
+               </property>
+               <property name="icon">
+                <iconset theme="gauge" resource="../resources/resources.qrc">
+                 <normaloff>:/icons/gauge.svg</normaloff>:/icons/gauge.svg</iconset>
+               </property>
+               <property name="checkable">
+                <bool>true</bool>
+               </property>
+               <property name="checked">
+                <bool>true</bool>
+               </property>
+               <property name="toolButtonStyle">
+                <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+               </property>
+               <attribute name="buttonGroup">
+                <string notr="true">detailGroup</string>
+               </attribute>
+              </widget>
+             </item>
+             <item>
+              <widget class="QToolButton" name="detailTableButton">
+               <property name="text">
+                <string>Tabla</string>
+               </property>
+               <property name="toolTip">
+                <string>Todas las medidas de cada pista (medianas entre canciones)</string>
+               </property>
+               <property name="icon">
+                <iconset theme="table" resource="../resources/resources.qrc">
+                 <normaloff>:/icons/table.svg</normaloff>:/icons/table.svg</iconset>
+               </property>
+               <property name="checkable">
+                <bool>true</bool>
+               </property>
+               <property name="toolButtonStyle">
+                <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+               </property>
+               <attribute name="buttonGroup">
+                <string notr="true">detailGroup</string>
+               </attribute>
+              </widget>
+             </item>
+             <item>
+              <widget class="QToolButton" name="detailRawButton">
+               <property name="text">
+                <string>Informe completo</string>
+               </property>
+               <property name="toolTip">
+                <string>El informe en texto, tal como lo escribe el motor de la aplicación</string>
+               </property>
+               <property name="icon">
+                <iconset theme="file-text" resource="../resources/resources.qrc">
+                 <normaloff>:/icons/file-text.svg</normaloff>:/icons/file-text.svg</iconset>
+               </property>
+               <property name="checkable">
+                <bool>true</bool>
+               </property>
+               <property name="toolButtonStyle">
+                <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+               </property>
+               <attribute name="buttonGroup">
+                <string notr="true">detailGroup</string>
+               </attribute>
+              </widget>
+             </item>
+             <item>
+              <spacer name="detailSpacer">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>10</width>
+                 <height>10</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QStackedWidget" name="detailStack">
+             <property name="currentIndex">
+              <number>0</number>
+             </property>
+             <widget class="QWidget" name="quickPage">
+              <layout class="QVBoxLayout" name="quickLayout">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QTableWidget" name="feedbackTable">
+                 <property name="editTriggers">
+                  <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+                 </property>
+                 <property name="selectionMode">
+                  <enum>QAbstractItemView::SelectionMode::NoSelection</enum>
+                 </property>
+                 <property name="showGrid">
+                  <bool>false</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="legendLabel">
+                 <property name="text">
+                  <string />
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                 <property name="role" stdset="0">
+                  <string notr="true">muted</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="disclaimerLabel">
+                 <property name="text">
+                  <string>Los rangos son orientativos (modelos actuales sobre música tipo MUSDB18) y los algoritmos pueden necesitar más refinamiento.</string>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                 <property name="role" stdset="0">
+                  <string notr="true">muted</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="tablePage">
+              <layout class="QVBoxLayout" name="tableLayout">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="resultTitleLabel">
+                 <property name="text">
+                  <string>Todavía no hay resultados.</string>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                 <property name="role" stdset="0">
+                  <string notr="true">muted</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QTableWidget" name="resultsTable">
+                 <property name="editTriggers">
+                  <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+                 </property>
+                 <property name="selectionMode">
+                  <enum>QAbstractItemView::SelectionMode::NoSelection</enum>
+                 </property>
+                 <property name="alternatingRowColors">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="rawPage">
+              <layout class="QVBoxLayout" name="rawLayout">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QPlainTextEdit" name="rawOutput">
+                 <property name="readOnly">
+                  <bool>true</bool>
+                 </property>
+                 <property name="lineWrapMode">
+                  <enum>QPlainTextEdit::LineWrapMode::NoWrap</enum>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="openFolderButton">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+             <property name="text">
+              <string>Abrir carpeta del informe</string>
+             </property>
+             <property name="icon">
+              <iconset theme="folder-open" resource="../resources/resources.qrc">
+               <normaloff>:/icons/folder-open.svg</normaloff>:/icons/folder-open.svg</iconset>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="navRow">
+     <item>
+      <widget class="QPushButton" name="backButton">
+       <property name="text">
+        <string>Atrás</string>
+       </property>
+       <property name="icon">
+        <iconset theme="chevron-left" resource="../resources/resources.qrc">
+         <normaloff>:/icons/chevron-left.svg</normaloff>:/icons/chevron-left.svg</iconset>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="navSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>10</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="nextButton">
+       <property name="text">
+        <string>Siguiente</string>
+       </property>
+       <property name="icon">
+        <iconset theme="chevron-right" resource="../resources/resources.qrc">
+         <normaloff>:/icons/chevron-right.svg</normaloff>:/icons/chevron-right.svg</iconset>
+       </property>
+       <property name="accent" stdset="0">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ChartWidget</class>
+   <extends>QWidget</extends>
+   <header>app.gui.widgets.charts</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <buttongroups>
+  <buttongroup name="detailGroup" />
+  <buttongroup name="stepGroup" />
+ </buttongroups>
+ <resources>
+  <include location="../resources/resources.qrc" />
+ </resources>
+ <connections />
+</ui>

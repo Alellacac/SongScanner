@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DocViewer</class>
+ <widget class="QWidget" name="DocViewer">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>900</width><height>560</height></rect></property>
+  <property name="windowTitle"><string>Preguntas frecuentes</string></property>
+  <layout class="QHBoxLayout" name="docLayout">
+   <property name="spacing"><number>12</number></property>
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>4</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+   <item>
+    <widget class="QTextBrowser" name="docBrowser">
+     <property name="openExternalLinks"><bool>true</bool></property>
+     <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>3</horstretch><verstretch>0</verstretch></sizepolicy></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="tocLayout">
+     <item>
+      <widget class="QLabel" name="tocTitleLabel">
+       <property name="text"><string>Preguntas</string></property>
+       <property name="role" stdset="0"><string notr="true">accent</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="tocSearchEdit">
+       <property name="placeholderText"><string>Buscar una pregunta…</string></property>
+       <property name="clearButtonEnabled"><bool>true</bool></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QTreeWidget" name="tocTree">
+       <property name="minimumSize"><size><width>240</width><height>0</height></size></property>
+       <property name="maximumSize"><size><width>340</width><height>16777215</height></size></property>
+       <property name="headerHidden"><bool>true</bool></property>
+       <property name="wordWrap"><bool>true</bool></property>
+       <property name="toolTip"><string>Clic para ir a esa pregunta</string></property>
+       <column><property name="text"><string notr="true">1</string></property></column>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="../resources/resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

@@ -1,0 +1,12 @@
+Icono de SongScanner
+====================
+
+Copia aquí tu imagen con uno de estos nombres (se usa la primera que exista, en este orden):
+
+    app.ico   app.png   app.jpg   app.jpeg   app.svg   app.webp
+
+Si no hay ninguna, se usa placeholder.png (provisional). No hace falta recompilar: se lee al arrancar.
+Mejor cuadrada y de 256 x 256 píxeles o más (si no es cuadrada, se recorta el centro).
+
+Para el icono del ejecutable de Windows (.exe) hace falta un .ico: scripts/build.py lo crea solo a partir
+de tu imagen si tienes Pillow instalado (pip install pillow). También puedes poner directamente un app.ico.

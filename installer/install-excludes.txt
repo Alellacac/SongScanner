@@ -1,0 +1,10 @@
+# Paquetes que install.ps1 / install.sh no instalan nunca, ni aunque los pida otra dependencia.
+tensorflow                      # Basic Pitch usa su modelo ONNX; TensorFlow peta en CPUs sin AVX
+tensorflow-io-gcs-filesystem
+tf-keras
+keras
+tensorboard
+matplotlib                      # music21 lo pide para dibujar gráficos; SongScanner los dibuja con Qt
+scikit-learn                    # librosa solo lo usa en decompose/segment, que SongScanner no usa
+pyinstaller                     # solo para compilar
+pytest                          # solo para desarrollo

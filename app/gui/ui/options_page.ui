@@ -1,0 +1,1397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>OptionsPage</class>
+ <widget class="QWidget" name="OptionsPage">
+  <property name="windowTitle">
+   <string>Opciones</string>
+  </property>
+  <layout class="QVBoxLayout" name="optionsLayout">
+   <property name="spacing">
+    <number>14</number>
+   </property>
+   <property name="leftMargin">
+    <number>28</number>
+   </property>
+   <property name="topMargin">
+    <number>24</number>
+   </property>
+   <property name="rightMargin">
+    <number>28</number>
+   </property>
+   <property name="bottomMargin">
+    <number>20</number>
+   </property>
+   <item>
+    <layout class="QVBoxLayout" name="titleColumn">
+     <property name="spacing">
+      <number>2</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="pageTitle">
+       <property name="text">
+        <string>Opciones</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="optionsSubtitle">
+       <property name="text">
+        <string>Elige una sección a la izquierda. Los cambios de idioma, tema y colores se ven al momento.</string>
+       </property>
+       <property name="role" stdset="0">
+        <string notr="true">accent</string>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="optionsBody">
+     <property name="spacing">
+      <number>18</number>
+     </property>
+     <item>
+      <widget class="QFrame" name="sectionNav">
+       <layout class="QVBoxLayout" name="sectionNavLayout">
+        <property name="spacing">
+         <number>6</number>
+        </property>
+        <property name="leftMargin">
+         <number>8</number>
+        </property>
+        <property name="topMargin">
+         <number>8</number>
+        </property>
+        <property name="rightMargin">
+         <number>8</number>
+        </property>
+        <property name="bottomMargin">
+         <number>8</number>
+        </property>
+        <item>
+         <widget class="QToolButton" name="languageButton">
+          <property name="text">
+           <string>Idioma</string>
+          </property>
+          <property name="icon">
+           <iconset theme="languages" resource="../resources/resources.qrc">
+            <normaloff>:/icons/languages.svg</normaloff>:/icons/languages.svg</iconset>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">sectionGroup</string>
+          </attribute>
+          <property name="stepButton" stdset="0">
+           <bool>true</bool>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="appearanceButton">
+          <property name="text">
+           <string>Apariencia</string>
+          </property>
+          <property name="icon">
+           <iconset theme="palette" resource="../resources/resources.qrc">
+            <normaloff>:/icons/palette.svg</normaloff>:/icons/palette.svg</iconset>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">sectionGroup</string>
+          </attribute>
+          <property name="stepButton" stdset="0">
+           <bool>true</bool>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="colorsButton">
+          <property name="text">
+           <string>Colores</string>
+          </property>
+          <property name="icon">
+           <iconset theme="swatch-book" resource="../resources/resources.qrc">
+            <normaloff>:/icons/swatch-book.svg</normaloff>:/icons/swatch-book.svg</iconset>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">sectionGroup</string>
+          </attribute>
+          <property name="stepButton" stdset="0">
+           <bool>true</bool>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="audioButton">
+          <property name="text">
+           <string>Audio</string>
+          </property>
+          <property name="icon">
+           <iconset theme="volume-2" resource="../resources/resources.qrc">
+            <normaloff>:/icons/volume-2.svg</normaloff>:/icons/volume-2.svg</iconset>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">sectionGroup</string>
+          </attribute>
+          <property name="stepButton" stdset="0">
+           <bool>true</bool>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="componentsButton">
+          <property name="text">
+           <string>Componentes</string>
+          </property>
+          <property name="icon">
+           <iconset theme="package" resource="../resources/resources.qrc">
+            <normaloff>:/icons/package.svg</normaloff>:/icons/package.svg</iconset>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">sectionGroup</string>
+          </attribute>
+          <property name="stepButton" stdset="0">
+           <bool>true</bool>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="advancedButton">
+          <property name="text">
+           <string>Avanzado (.env)</string>
+          </property>
+          <property name="icon">
+           <iconset theme="settings" resource="../resources/resources.qrc">
+            <normaloff>:/icons/settings.svg</normaloff>:/icons/settings.svg</iconset>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">sectionGroup</string>
+          </attribute>
+          <property name="stepButton" stdset="0">
+           <bool>true</bool>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="sectionNavSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QToolButton" name="aboutButton">
+          <property name="text">
+           <string>Acerca de</string>
+          </property>
+          <property name="icon">
+           <iconset theme="info" resource="../resources/resources.qrc">
+            <normaloff>:/icons/info.svg</normaloff>:/icons/info.svg</iconset>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="toolButtonStyle">
+           <enum>Qt::ToolButtonStyle::ToolButtonTextBesideIcon</enum>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">sectionGroup</string>
+          </attribute>
+          <property name="stepButton" stdset="0">
+           <bool>true</bool>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+         </widget>
+        </item>
+       </layout>
+       <property name="minimumSize">
+        <size>
+         <width>210</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>240</width>
+         <height>16777215</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QStackedWidget" name="sectionStack">
+       <widget class="QWidget" name="languagePage">
+        <layout class="QVBoxLayout" name="languagePageLayout">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <property name="leftMargin">
+          <number>8</number>
+         </property>
+         <property name="topMargin">
+          <number>4</number>
+         </property>
+         <property name="rightMargin">
+          <number>4</number>
+         </property>
+         <property name="bottomMargin">
+          <number>4</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="languagePageHeader">
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="languagePageIcon">
+             <property name="themeIcon" stdset="0">
+              <string notr="true">languages</string>
+             </property>
+             <property name="stepIcon" stdset="0">
+              <bool>true</bool>
+             </property>
+             <property name="themeIconSize" stdset="0">
+              <number>30</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QVBoxLayout" name="languagePageTextColumn">
+             <property name="spacing">
+              <number>2</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="languagePageTitle">
+               <property name="text">
+                <string>Idioma</string>
+               </property>
+               <property name="stepTitle" stdset="0">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="languagePageText">
+               <property name="text">
+                <string>El idioma de menús y botones. «Automático» usa el del sistema si está disponible.</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">muted</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="languageBox">
+           <layout class="QFormLayout" name="languageForm">
+            <item row="0" column="0">
+             <widget class="QLabel" name="languageLabel">
+              <property name="text">
+               <string>Idioma de la interfaz</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QComboBox" name="languageCombo" />
+            </item>
+            <item row="1" column="1">
+             <widget class="QLabel" name="languageHelp">
+              <property name="text">
+               <string>Se aplica al momento y se guarda en el .env (SONGSCANNER_LANGUAGE). Algunos mensajes que vienen del motor de la aplicación (progreso, informes) siguen en español.</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">muted</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <spacer name="languagePageSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>10</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="appearancePage">
+        <layout class="QVBoxLayout" name="appearancePageLayout">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <property name="leftMargin">
+          <number>8</number>
+         </property>
+         <property name="topMargin">
+          <number>4</number>
+         </property>
+         <property name="rightMargin">
+          <number>4</number>
+         </property>
+         <property name="bottomMargin">
+          <number>4</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="appearancePageHeader">
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="appearancePageIcon">
+             <property name="themeIcon" stdset="0">
+              <string notr="true">palette</string>
+             </property>
+             <property name="stepIcon" stdset="0">
+              <bool>true</bool>
+             </property>
+             <property name="themeIconSize" stdset="0">
+              <number>30</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QVBoxLayout" name="appearancePageTextColumn">
+             <property name="spacing">
+              <number>2</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="appearancePageTitle">
+               <property name="text">
+                <string>Apariencia</string>
+               </property>
+               <property name="stepTitle" stdset="0">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="appearancePageText">
+               <property name="text">
+                <string>Modo claro u oscuro, lo apretado que va todo y el fondo animado.</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">muted</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="modeBox">
+           <layout class="QFormLayout" name="modeForm">
+            <property name="verticalSpacing">
+             <number>10</number>
+            </property>
+            <property name="labelAlignment">
+             <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+            </property>
+            <item row="0" column="0">
+             <widget class="QLabel" name="modeLabel">
+              <property name="text">
+               <string>Modo</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QComboBox" name="modeCombo" />
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="densityLabel">
+              <property name="text">
+               <string>Densidad</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QComboBox" name="densityCombo" />
+            </item>
+            <item row="2" column="0">
+             <widget class="QLabel" name="backgroundLabel">
+              <property name="text">
+               <string>Fondo</string>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="1">
+             <widget class="QCheckBox" name="backgroundCheck">
+              <property name="text">
+               <string>Fondo animado (puntos que se conectan al acercar el ratón)</string>
+              </property>
+              <property name="toolTip">
+               <string>Se detiene solo en el reproductor y cuando la ventana no está activa.</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <spacer name="appearancePageSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>10</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="colorsPage">
+        <layout class="QVBoxLayout" name="colorsPageLayout">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <property name="leftMargin">
+          <number>8</number>
+         </property>
+         <property name="topMargin">
+          <number>4</number>
+         </property>
+         <property name="rightMargin">
+          <number>4</number>
+         </property>
+         <property name="bottomMargin">
+          <number>4</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="colorsPageHeader">
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="colorsPageIcon">
+             <property name="themeIcon" stdset="0">
+              <string notr="true">swatch-book</string>
+             </property>
+             <property name="stepIcon" stdset="0">
+              <bool>true</bool>
+             </property>
+             <property name="themeIconSize" stdset="0">
+              <number>30</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QVBoxLayout" name="colorsPageTextColumn">
+             <property name="spacing">
+              <number>2</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="colorsPageTitle">
+               <property name="text">
+                <string>Colores</string>
+               </property>
+               <property name="stepTitle" stdset="0">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="colorsPageText">
+               <property name="text">
+                <string>Cada modo (claro y oscuro) guarda sus colores. Pulsa uno para cambiarlo; «Restaurar colores» vuelve a los de serie.</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">muted</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="colorsBox">
+           <layout class="QVBoxLayout" name="colorsBoxLayout">
+            <item>
+             <widget class="QLabel" name="colorsHelp">
+              <property name="text">
+               <string>Pulsa un color para cambiarlo. Los cambios se ven al momento y se guardan para este modo. Los colores por defecto están en app/gui/theme_config.py.</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">muted</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QGridLayout" name="colorsGrid">
+              <property name="horizontalSpacing">
+               <number>16</number>
+              </property>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="colorsButtons">
+              <item>
+               <spacer name="colorsSpacer">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>40</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QPushButton" name="resetColorsButton">
+                <property name="text">
+                 <string>Restaurar colores</string>
+                </property>
+                <property name="icon">
+                 <iconset theme="rotate-ccw" resource="../resources/resources.qrc">
+                  <normaloff>:/icons/rotate-ccw.svg</normaloff>:/icons/rotate-ccw.svg</iconset>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <spacer name="colorsPageSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>10</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="audioPage">
+        <layout class="QVBoxLayout" name="audioPageLayout">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <property name="leftMargin">
+          <number>8</number>
+         </property>
+         <property name="topMargin">
+          <number>4</number>
+         </property>
+         <property name="rightMargin">
+          <number>4</number>
+         </property>
+         <property name="bottomMargin">
+          <number>4</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="audioPageHeader">
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="audioPageIcon">
+             <property name="themeIcon" stdset="0">
+              <string notr="true">volume-2</string>
+             </property>
+             <property name="stepIcon" stdset="0">
+              <bool>true</bool>
+             </property>
+             <property name="themeIconSize" stdset="0">
+              <number>30</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QVBoxLayout" name="audioPageTextColumn">
+             <property name="spacing">
+              <number>2</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="audioPageTitle">
+               <property name="text">
+                <string>Audio</string>
+               </property>
+               <property name="stepTitle" stdset="0">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="audioPageText">
+               <property name="text">
+                <string>Por dónde suena la música. «Predeterminada del sistema» sigue al dispositivo que tengas elegido en Windows.</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">muted</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="audioBox">
+           <layout class="QFormLayout" name="audioForm">
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <item row="0" column="0">
+             <widget class="QLabel" name="outputLabel">
+              <property name="text">
+               <string>Salida</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <layout class="QHBoxLayout" name="outputRow">
+              <property name="spacing">
+               <number>8</number>
+              </property>
+              <item>
+               <widget class="QComboBox" name="outputCombo">
+                <property name="toolTip">
+                 <string>Altavoces, auriculares o tarjeta de sonido por donde suena la música</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="refreshOutputsButton">
+                <property name="text">
+                 <string>Actualizar</string>
+                </property>
+                <property name="icon">
+                 <iconset theme="refresh-cw" resource="../resources/resources.qrc">
+                  <normaloff>:/icons/refresh-cw.svg</normaloff>:/icons/refresh-cw.svg</iconset>
+                </property>
+                <property name="toolTip">
+                 <string>Vuelve a buscar dispositivos (por ejemplo, si acabas de conectar unos auriculares)</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item row="1" column="1">
+             <widget class="QLabel" name="outputInfoLabel">
+              <property name="text">
+               <string>El cambio se aplica al momento, también si está sonando.</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">muted</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <spacer name="audioPageSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>10</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="componentsPage">
+        <layout class="QVBoxLayout" name="componentsPageLayout">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <property name="leftMargin">
+          <number>8</number>
+         </property>
+         <property name="topMargin">
+          <number>4</number>
+         </property>
+         <property name="rightMargin">
+          <number>4</number>
+         </property>
+         <property name="bottomMargin">
+          <number>4</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="componentsPageHeader">
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="componentsPageIcon">
+             <property name="themeIcon" stdset="0">
+              <string notr="true">package</string>
+             </property>
+             <property name="stepIcon" stdset="0">
+              <bool>true</bool>
+             </property>
+             <property name="themeIconSize" stdset="0">
+              <number>30</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QVBoxLayout" name="componentsPageTextColumn">
+             <property name="spacing">
+              <number>2</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="componentsPageTitle">
+               <property name="text">
+                <string>Componentes</string>
+               </property>
+               <property name="stepTitle" stdset="0">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="componentsPageText">
+               <property name="text">
+                <string>Modelos y archivos que SongScanner descarga cuando hacen falta. Descárgalos ahora para usarlos sin conexión, o bórralos para liberar espacio: se volverán a pedir al usarlos.</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">muted</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="downloadsBox">
+           <property name="title">
+            <string>Descargas bajo demanda</string>
+           </property>
+           <layout class="QVBoxLayout" name="downloadsBoxLayout">
+            <item>
+             <widget class="QScrollArea" name="downloadsScroll">
+              <property name="frameShape">
+               <enum>QFrame::Shape::NoFrame</enum>
+              </property>
+              <property name="widgetResizable">
+               <bool>true</bool>
+              </property>
+              <widget class="QWidget" name="downloadsContents">
+               <property name="geometry">
+                <rect>
+                 <x>0</x>
+                 <y>0</y>
+                 <width>700</width>
+                 <height>300</height>
+                </rect>
+               </property>
+               <layout class="QGridLayout" name="downloadsGrid">
+                <property name="horizontalSpacing">
+                 <number>14</number>
+                </property>
+                <property name="verticalSpacing">
+                 <number>8</number>
+                </property>
+               </layout>
+              </widget>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="downloadsNote">
+              <property name="text">
+               <string>Lo que se instala con SongScanner (Basic Pitch y su modelo, PyTorch, music21…) forma parte de la aplicación y no aparece aquí.</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">muted</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="uninstallBox">
+           <property name="title">
+            <string>Desinstalar SongScanner</string>
+           </property>
+           <layout class="QHBoxLayout" name="uninstallBoxLayout" stretch="1,0">
+            <property name="spacing">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="uninstallText">
+              <property name="text">
+               <string>Borra la carpeta de SongScanner con todo lo que contiene: la aplicación, los modelos y las canciones guardadas. Antes podrás exportar tus canciones.</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="uninstallButton">
+              <property name="text">
+               <string>Desinstalar…</string>
+              </property>
+              <property name="icon">
+               <iconset theme="trash-2" resource="../resources/resources.qrc">
+                <normaloff>:/icons/trash-2.svg</normaloff>:/icons/trash-2.svg</iconset>
+              </property>
+              <property name="class" stdset="0">
+               <string notr="true">danger</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="advancedPage">
+        <layout class="QVBoxLayout" name="advancedPageLayout">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <property name="leftMargin">
+          <number>8</number>
+         </property>
+         <property name="topMargin">
+          <number>4</number>
+         </property>
+         <property name="rightMargin">
+          <number>4</number>
+         </property>
+         <property name="bottomMargin">
+          <number>4</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="advancedPageHeader">
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="advancedPageIcon">
+             <property name="themeIcon" stdset="0">
+              <string notr="true">settings</string>
+             </property>
+             <property name="stepIcon" stdset="0">
+              <bool>true</bool>
+             </property>
+             <property name="themeIconSize" stdset="0">
+              <number>30</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QVBoxLayout" name="advancedPageTextColumn">
+             <property name="spacing">
+              <number>2</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="advancedPageTitle">
+               <property name="text">
+                <string>Avanzado</string>
+               </property>
+               <property name="stepTitle" stdset="0">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="advancedPageText">
+               <property name="text">
+                <string>Configuración del archivo .env (carpetas, modelos, registro…). Pensado para quien sabe lo que toca: los cambios se aplican al reiniciar.</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">muted</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QLabel" name="envPathLabel">
+           <property name="text">
+            <string />
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+           <property name="textInteractionFlags">
+            <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
+           </property>
+           <property name="role" stdset="0">
+            <string notr="true">muted</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QScrollArea" name="envScroll">
+           <property name="frameShape">
+            <enum>QFrame::Shape::NoFrame</enum>
+           </property>
+           <property name="widgetResizable">
+            <bool>true</bool>
+           </property>
+           <widget class="QWidget" name="envContents">
+            <property name="geometry">
+             <rect>
+              <x>0</x>
+              <y>0</y>
+              <width>800</width>
+              <height>400</height>
+             </rect>
+            </property>
+            <layout class="QVBoxLayout" name="envLayout" />
+           </widget>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="envButtons">
+           <item>
+            <widget class="QPushButton" name="resetEnvButton">
+             <property name="toolTip">
+              <string>Sustituye el .env por una copia de .env.example</string>
+             </property>
+             <property name="text">
+              <string>Restablecer (.env.example)</string>
+             </property>
+             <property name="icon">
+              <iconset theme="rotate-ccw" resource="../resources/resources.qrc">
+               <normaloff>:/icons/rotate-ccw.svg</normaloff>:/icons/rotate-ccw.svg</iconset>
+             </property>
+             <property name="class" stdset="0">
+              <string notr="true">danger</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="openEnvFolderButton">
+             <property name="text">
+              <string>Abrir carpeta</string>
+             </property>
+             <property name="icon">
+              <iconset theme="folder-open" resource="../resources/resources.qrc">
+               <normaloff>:/icons/folder-open.svg</normaloff>:/icons/folder-open.svg</iconset>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="envSpacer">
+             <property name="orientation">
+              <enum>Qt::Orientation::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="reloadEnvButton">
+             <property name="toolTip">
+              <string>Descarta los cambios sin guardar</string>
+             </property>
+             <property name="text">
+              <string>Descartar cambios</string>
+             </property>
+             <property name="icon">
+              <iconset theme="refresh-cw" resource="../resources/resources.qrc">
+               <normaloff>:/icons/refresh-cw.svg</normaloff>:/icons/refresh-cw.svg</iconset>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="saveEnvButton">
+             <property name="text">
+              <string>Guardar</string>
+             </property>
+             <property name="icon">
+              <iconset theme="save" resource="../resources/resources.qrc">
+               <normaloff>:/icons/save.svg</normaloff>:/icons/save.svg</iconset>
+             </property>
+             <property name="accent" stdset="0">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="aboutPage">
+        <layout class="QVBoxLayout" name="aboutPageLayout">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <property name="leftMargin">
+          <number>8</number>
+         </property>
+         <property name="topMargin">
+          <number>4</number>
+         </property>
+         <property name="rightMargin">
+          <number>4</number>
+         </property>
+         <property name="bottomMargin">
+          <number>4</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="aboutPageHeader">
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="aboutPageIcon">
+             <property name="themeIcon" stdset="0">
+              <string notr="true">info</string>
+             </property>
+             <property name="stepIcon" stdset="0">
+              <bool>true</bool>
+             </property>
+             <property name="themeIconSize" stdset="0">
+              <number>30</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QVBoxLayout" name="aboutPageTextColumn">
+             <property name="spacing">
+              <number>2</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="aboutPageTitle">
+               <property name="text">
+                <string>Acerca de SongScanner</string>
+               </property>
+               <property name="stepTitle" stdset="0">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="versionLabel">
+               <property name="text">
+                <string notr="true">SongScanner</string>
+               </property>
+               <property name="role" stdset="0">
+                <string notr="true">muted</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="licenseBox">
+           <property name="title">
+            <string>Licencia</string>
+           </property>
+           <layout class="QVBoxLayout" name="licenseBoxLayout">
+            <property name="spacing">
+             <number>10</number>
+            </property>
+          <item>
+           <widget class="QLabel" name="licenseText">
+            <property name="text">
+             <string>SongScanner es software libre bajo la licencia Apache 2.0. © 2026 Àlex Llamas Cáceres.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="textInteractionFlags">
+             <set>Qt::TextInteractionFlag::TextBrowserInteraction</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="thirdPartyText">
+            <property name="text">
+             <string>Usa componentes de otras personas (Qt y PySide6, FFmpeg, Basic Pitch, PyTorch, los iconos Lucide…), cada uno con su licencia. La lista completa, con lo que se hace para cumplir cada una, está en «Licencias de terceros».</string>
+            </property>
+              <property name="role" stdset="0">
+               <string notr="true">muted</string>
+              </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="textInteractionFlags">
+             <set>Qt::TextInteractionFlag::TextBrowserInteraction</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="weightsText">
+            <property name="text">
+             <string>Los modelos de los separadores, FluidSynth y el SoundFont no vienen con el programa: se descargan de su web oficial la primera vez que los usas (siempre se pregunta antes) y tienen sus propias condiciones.</string>
+            </property>
+              <property name="role" stdset="0">
+               <string notr="true">muted</string>
+              </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="textInteractionFlags">
+             <set>Qt::TextInteractionFlag::TextBrowserInteraction</set>
+            </property>
+           </widget>
+          </item>
+            <item>
+             <layout class="QHBoxLayout" name="licenseButtons">
+              <property name="spacing">
+               <number>8</number>
+              </property>
+            <item>
+             <widget class="QPushButton" name="thirdPartyButton">
+              <property name="text">
+               <string>Licencias de terceros</string>
+              </property>
+              <property name="icon">
+               <iconset theme="file-text" resource="../resources/resources.qrc">
+                <normaloff>:/icons/file-text.svg</normaloff>:/icons/file-text.svg</iconset>
+              </property>
+              <property name="toolTip">
+               <string>Abre la lista de componentes de terceros y sus licencias</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="licenseButton">
+              <property name="text">
+               <string>Licencia de SongScanner</string>
+              </property>
+              <property name="icon">
+               <iconset theme="book-open" resource="../resources/resources.qrc">
+                <normaloff>:/icons/book-open.svg</normaloff>:/icons/book-open.svg</iconset>
+              </property>
+              <property name="toolTip">
+               <string>Abre el texto de la licencia Apache 2.0</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="openLicensesButton">
+              <property name="text">
+               <string>Abrir carpeta de licencias</string>
+              </property>
+              <property name="icon">
+               <iconset theme="folder-open" resource="../resources/resources.qrc">
+                <normaloff>:/icons/folder-open.svg</normaloff>:/icons/folder-open.svg</iconset>
+              </property>
+              <property name="toolTip">
+               <string>Abre la carpeta con el texto completo de todas las licencias</string>
+              </property>
+             </widget>
+            </item>
+              <item>
+               <spacer name="licenseButtonsSpacer">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="componentsBox">
+           <property name="title">
+            <string>Qué incluye esta versión</string>
+           </property>
+           <layout class="QVBoxLayout" name="componentsBoxLayout">
+          <item>
+           <widget class="QLabel" name="componentsLabel">
+            <property name="text">
+             <string notr="true">—</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="textInteractionFlags">
+             <set>Qt::TextInteractionFlag::TextBrowserInteraction</set>
+            </property>
+           </widget>
+          </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <spacer name="aboutPageSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>10</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <buttongroups>
+  <buttongroup name="sectionGroup" />
+ </buttongroups>
+ <resources>
+  <include location="../resources/resources.qrc" />
+ </resources>
+ <connections />
+</ui>
